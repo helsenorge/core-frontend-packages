@@ -23,7 +23,9 @@ export const configs = [
     files: defaultFiles,
     settings: {
       react: {
-        version: 'detect',
+        // Must be an explicit version to support esling-plugin-react
+        // Any 19.x value is equivalent her. Only needs updating on a React major bump.
+        version: '19.0.0',
       },
     },
     ...reactPlugin.configs.flat.recommended,

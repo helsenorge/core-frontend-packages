@@ -71,7 +71,7 @@ function run() {
       // If not flat: "config/utils/date.js"
       const pathForExport = shouldFlatten ? file : `${dirEntry}/${file}`;
 
-      let exportKey = '';
+      let exportKey: string;
 
       // --- CASE 1: JavaScript ---
       if (file.endsWith('.js')) {

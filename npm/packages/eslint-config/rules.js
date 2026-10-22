@@ -4,6 +4,7 @@ export default {
   // https://github.com/eslint/eslint/blob/main/packages/js/src/configs/eslint-recommended.js
   'arrow-body-style': 'off',
   'no-console': 'error',
+  'no-irregular-whitespace': ['error', { skipComments: true }],
   'prefer-arrow-callback': 'off',
   // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/index.js
   'react/display-name': 'warn',
