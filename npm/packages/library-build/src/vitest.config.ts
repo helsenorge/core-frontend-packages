@@ -45,6 +45,7 @@ export const getConfig: ViteUserConfigFn = () => {
         },
       },
       execArgv: ['--no-webstorage'],
+      fsModuleCache: true,
     },
   };
 };
