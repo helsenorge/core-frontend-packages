@@ -7,8 +7,7 @@ export default {
   extends: 'stylelint-config-standard-scss',
   referenceFiles: `${tokensDir}*.css`,
   rules: {
-    // @todo V41 Endre til error
-    'no-unknown-custom-properties': [true, { severity: 'warning' }],
+    'no-unknown-custom-properties': [true, { severity: 'error' }],
     'selector-class-pattern': null,
     'function-name-case': [
       'lower',
