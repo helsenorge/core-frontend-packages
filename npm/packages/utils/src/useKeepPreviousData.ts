@@ -1,4 +1,4 @@
-import { useRef, useEffect } from 'react';
+import { useState } from 'react';
 
 /**
  * Ta vare på forrige data når data er undefined.
@@ -8,16 +8,13 @@ import { useRef, useEffect } from 'react';
  * @returns Den nåværende dataen hvis den ikke er undefined, ellers den forrige dataen.
  */
 function useKeepPreviousData<T>(data: T | undefined): T | undefined {
-  const ref = useRef<T | undefined>(data);
+  const [previousData, setPreviousData] = useState<T | undefined>(data);
 
-  useEffect(() => {
-    if (data !== undefined) {
-      ref.current = data;
-    }
-  }, [data]);
+  if (data !== undefined && data !== previousData) {
+    setPreviousData(data);
+  }
 
-  // eslint-disable-next-line react-hooks/refs -- @todo Må rettes opp i
-  return data !== undefined ? data : ref.current;
+  return data !== undefined ? data : previousData;
 }
 
 export default useKeepPreviousData;
