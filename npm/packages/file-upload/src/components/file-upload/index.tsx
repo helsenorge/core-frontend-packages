@@ -14,7 +14,7 @@ import { FormOnColor, LanguageLocales } from '@helsenorge/designsystem-react/con
 import { useLanguage } from '@helsenorge/designsystem-react/hooks/useLanguage';
 import { usePseudoClasses } from '@helsenorge/designsystem-react/hooks/usePseudoClasses';
 import { getAriaDescribedBy } from '@helsenorge/designsystem-react/utils/accessibility';
-import { isMutableRefObject, mergeRefs } from '@helsenorge/designsystem-react/utils/refs';
+import { mergeRefs } from '@helsenorge/designsystem-react/utils/refs';
 
 import FileElement from './file';
 import { getResources } from './resourceHelper';
@@ -128,8 +128,7 @@ const FileUpload: React.FC<Props> = props => {
 
   const [dragover, setDragover] = useState(false);
   const [calledFakeOnChange, setCalledFakeOnChange] = useState(false);
-  // eslint-disable-next-line react-hooks/refs -- @todo rett opp i
-  const { refObject } = usePseudoClasses<HTMLInputElement>(isMutableRefObject(ref) ? ref : null);
+  const { refObject } = usePseudoClasses<HTMLInputElement>(ref && typeof ref === 'object' ? ref : null);
   const mergedRefs = mergeRefs([ref, refObject]);
   const inputButtonId = inputId + '-button';
   const dropzoneTextId = visualDropZone ? inputId + 'dropzonetext' : undefined;

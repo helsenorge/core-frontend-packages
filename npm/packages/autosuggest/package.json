@@ -1,6 +1,6 @@
 {
   "name": "@helsenorge/autosuggest",
-  "version": "40.1.1",
+  "version": "40.2.0",
   "publishConfig": {
     "access": "public"
   },
@@ -36,7 +36,7 @@
     "watch": "tsc --watch",
     "eslint": "eslint src/**/*.{js,jsx,ts,tsx}",
     "eslint:fix": "npm run eslint -- --fix",
-    "stylelint": "stylelint src/**/*.{css,scss}",
+    "stylelint": "stylelint \"src/**/*.{css,scss}\" --allow-empty-input",
     "stylelint:fix": "npm run stylelint -- --fix",
     "prettier": "prettier --check \"src/**/*.{ts,tsx,js,jsx,css,scss,md,json}\"",
     "prettier:fix": "npm run prettier -- --write",
@@ -45,7 +45,7 @@
     "test": "vitest"
   },
   "peerDependencies": {
-    "@helsenorge/designsystem-react": "^16",
+    "@helsenorge/designsystem-react": "^17.0.0-beta",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
@@ -53,7 +53,7 @@
     "react-hook-form": "^7.76.0"
   },
   "devDependencies": {
-    "@helsenorge/designsystem-react": "^16.0.0",
+    "@helsenorge/designsystem-react": "^17.0.0-beta.0",
     "@helsenorge/library-build": "^40.1.1",
     "@storybook/react-vite": "^10.4.0",
     "npm-run-all2": "^9.0.0",

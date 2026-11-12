@@ -164,7 +164,6 @@ export function useQuery<TData, TArgs extends unknown[] = []>(options: UseQueryO
       const currentRequestId = ++requestIdRef.current;
 
       // Avbryt forrige forespørsel
-      // @todo Dette fører til en AbortError, som må håndteres av oss spesielt siden vi nok ikke vil logge dette
       if (entry.abort) {
         entry.abort.abort();
       }
