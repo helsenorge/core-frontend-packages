@@ -1,6 +1,6 @@
 import { describe, test, expect } from 'vitest';
 
-import { getUrlHostname, isExternalHttpUrl, isHttps, normalizePath, normalizeQuery, tryCreateUrl } from '../url';
+import { getUrlHostname, isExternalHttpUrl, isHttps, normalizePath, normalizeQuery, removeQueryFromUrl, tryCreateUrl } from '../url';
 
 if (typeof window !== 'undefined') {
   const oldWindowLocation = window.location;
@@ -50,6 +50,33 @@ describe('getUrlHostname', () => {
     describe('Når getUrlHostname kalles', () => {
       test('Så returnerer den undefined', () => {
         const result = getUrlHostname('httpnrk.no');
+        expect(result).toBeUndefined();
+      });
+    });
+  });
+});
+
+describe('removeQueryFromUrl', () => {
+  describe('Gitt at url har query string og hash', () => {
+    describe('Når removeQueryFromUrl kalles', () => {
+      test('Så fjernes query string og hash', () => {
+        const result = removeQueryFromUrl('https://www.google.com/search?q=helsenorge#treff');
+        expect(result).toBe('https://www.google.com/search');
+      });
+    });
+  });
+  describe('Gitt at url ikke har query string', () => {
+    describe('Når removeQueryFromUrl kalles', () => {
+      test('Så returneres url uendret', () => {
+        const result = removeQueryFromUrl('https://www.nrk.no/nyheter/');
+        expect(result).toBe('https://www.nrk.no/nyheter/');
+      });
+    });
+  });
+  describe('Gitt at url er ugyldig', () => {
+    describe('Når removeQueryFromUrl kalles', () => {
+      test('Så returnerer den undefined', () => {
+        const result = removeQueryFromUrl('httpnrk.no');
         expect(result).toBeUndefined();
       });
     });

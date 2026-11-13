@@ -25,6 +25,17 @@ export const getUrlHostname = (url: string): string | undefined => {
 };
 
 /**
+ * Fjerner query string og hash fra en URL
+ * @param url En gyldig URL, f.eks. https://www.google.com/search?q=helsenorge
+ * @returns URL uten query string og hash, f.eks. https://www.google.com/search, eller undefined dersom URLen er ugyldig
+ */
+export const removeQueryFromUrl = (url: string): string | undefined => {
+  const urlObject = tryCreateUrl(url);
+
+  return urlObject ? urlObject.origin + urlObject.pathname : undefined;
+};
+
+/**
  * Sjekk om URL bruker https eller ikke
  * @returns true dersom protokollen er https
  */
