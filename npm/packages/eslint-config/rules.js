@@ -1,4 +1,5 @@
-export default {
+/** @type {import('eslint/config').Config['rules']} */
+const rules = {
   // https://github.com/typescript-eslint/typescript-eslint/blob/main/packages/eslint-plugin/src/configs/recommended.ts
   '@typescript-eslint/explicit-function-return-type': 'warn',
   // https://github.com/eslint/eslint/blob/main/packages/js/src/configs/eslint-recommended.js
@@ -6,10 +7,13 @@ export default {
   'no-console': 'error',
   'no-irregular-whitespace': ['error', { skipComments: true }],
   'prefer-arrow-callback': 'off',
-  // https://github.com/jsx-eslint/eslint-plugin-react/blob/master/index.js
-  'react/display-name': 'warn',
-  'react/jsx-no-literals': 'error',
-  'react/no-danger': 'error',
+  '@eslint-react/no-missing-component-display-name': 'warn',
+  '@eslint-react/no-missing-context-display-name': 'warn',
+  '@eslint-react/dom-no-dangerously-set-innerhtml': 'error',
+  '@eslint-react/no-create-ref': 'warn',
+  '@eslint-react/jsx-no-key-after-spread': 'warn',
+  '@eslint-react/no-access-state-in-setstate': 'warn',
+  'hn-eslint/jsx-no-literals': 'error',
   'import-x/no-duplicates': ['error', { 'prefer-inline': true, considerQueryString: true }],
   'import-x/order': [
     'warn',
@@ -109,3 +113,5 @@ export default {
   // https://typescript-eslint.io/rules/consistent-type-imports/
   '@typescript-eslint/consistent-type-imports': ['error', { fixStyle: 'inline-type-imports' }],
 };
+
+export default rules;
