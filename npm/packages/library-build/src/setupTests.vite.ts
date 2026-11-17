@@ -9,7 +9,9 @@ declare global {
 
 window.HN = {
   Page: {},
-  Rest: {},
+  Rest: {
+    TjenesterApiUrl: 'http://tjenester.helsenorge.utvikling',
+  },
   User: {},
   Commands: {},
   PortalCommands: {},
