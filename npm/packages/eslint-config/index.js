@@ -12,7 +12,6 @@ import testingLibrary from 'eslint-plugin-testing-library';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
-import jsxNoLiterals from './jsx-no-literals.js';
 import rules from './rules.js';
 
 export const defaultFiles = ['**/*.[jt]s?(x)'];
@@ -24,16 +23,6 @@ export const configs = [
   {
     files: defaultFiles,
     extends: [eslintReact.configs.x, eslintReact.configs.jsx, eslintReact.configs.dom],
-  },
-  {
-    files: defaultFiles,
-    plugins: {
-      'hn-eslint': {
-        rules: {
-          'jsx-no-literals': jsxNoLiterals,
-        },
-      },
-    },
   },
   {
     files: defaultFiles,

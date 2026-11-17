@@ -7,13 +7,6 @@ const rules = {
   'no-console': 'error',
   'no-irregular-whitespace': ['error', { skipComments: true }],
   'prefer-arrow-callback': 'off',
-  '@eslint-react/no-missing-component-display-name': 'warn',
-  '@eslint-react/no-missing-context-display-name': 'warn',
-  '@eslint-react/dom-no-dangerously-set-innerhtml': 'error',
-  '@eslint-react/no-create-ref': 'warn',
-  '@eslint-react/jsx-no-key-after-spread': 'warn',
-  '@eslint-react/no-access-state-in-setstate': 'warn',
-  'hn-eslint/jsx-no-literals': 'error',
   'import-x/no-duplicates': ['error', { 'prefer-inline': true, considerQueryString: true }],
   'import-x/order': [
     'warn',
