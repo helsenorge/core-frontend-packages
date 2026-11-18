@@ -150,8 +150,6 @@ artifacts/
 Chart.lock
 *.tgz
 
-**/mockServiceWorker.js
-
 *.lscache
 # Playwright CLI output (may contain credentials)
 .playwright-cli/
