@@ -21,7 +21,6 @@
   ],
   "scripts": {
     "prestart": "rimraf dist",
-    "start": "vite dev --port 3000 --open",
     "clean": "rimraf lib",
     "typed-scss-modules": "typed-scss-modules \"src/**/*.module.scss\" --nameFormat none --exportType default --includePaths node_modules ../../../node_modules",
     "prebuild": "npm run clean",
