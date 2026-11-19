@@ -52,7 +52,7 @@
     "react-hook-form": "^7.76.0"
   },
   "devDependencies": {
-    "@helsenorge/designsystem-react": "^17.0.0-beta.0",
+    "@helsenorge/designsystem-react": "^17.0.0-beta.1",
     "@helsenorge/library-build": "^41.0.0-beta.0",
     "@storybook/react-vite": "^10.4.0",
     "npm-run-all2": "^9.0.0",
