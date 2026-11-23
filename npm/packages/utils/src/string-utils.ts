@@ -100,33 +100,31 @@ export const isValid = (s: string): boolean => {
  * @returns en JSON-streng av verdien
  */
 export function safeStableStringify(value: unknown): string {
-  const seen = new WeakSet();
+  // Inneholder kun forfedre, slik at gjentatte (ikke-sirkulære) referanser beholdes
+  const ancestors = new WeakSet<object>();
 
-  const stringify = (val: unknown): unknown => {
-    if (val && typeof val === 'object') {
-      if (seen.has(val)) {
-        // Dropp sirkulære referanser
-        return undefined;
-      }
-
-      seen.add(val);
-
-      if (Array.isArray(val)) {
-        return val.map(stringify);
-      }
-
-      const keys = Object.keys(val as Record<string, unknown>).sort();
-      const out: Record<string, unknown> = {};
-
-      for (const k of keys) {
-        out[k] = stringify((val as Record<string, unknown>)[k]);
-      }
-
-      return out;
+  const normalize = (val: unknown): unknown => {
+    if (!val || typeof val !== 'object') {
+      return val;
     }
-    return val;
+    if (val instanceof Date) {
+      return val.toJSON();
+    }
+    if (ancestors.has(val)) {
+      return undefined; // Dropp sirkulære referanser
+    }
+    ancestors.add(val);
+    const out = Array.isArray(val)
+      ? val.map(normalize)
+      : Object.fromEntries(
+          Object.keys(val)
+            .sort()
+            .map(k => [k, normalize((val as Record<string, unknown>)[k])])
+        );
+    ancestors.delete(val);
+    return out;
   };
-  return JSON.stringify(stringify(value));
+  return JSON.stringify(normalize(value));
 }
 
 const prefix = `(?<=^|[\\s("'])`;

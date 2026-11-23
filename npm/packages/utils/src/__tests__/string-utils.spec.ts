@@ -301,6 +301,31 @@ describe('String-utils', () => {
       });
     });
 
+    describe('Når to ulike Date-verdier serialiseres', () => {
+      it('Så gir de ulik serialisering', () => {
+        const s1 = stringFunctions.safeStableStringify(new Date('2024-01-01T00:00:00.000Z'));
+        const s2 = stringFunctions.safeStableStringify(new Date('2025-01-01T00:00:00.000Z'));
+        expect(s1).not.toEqual(s2);
+      });
+    });
+
+    describe('Når samme objekt forekommer flere ganger uten å være sirkulært', () => {
+      it('Så gir [a, a] og [a, null] ulik serialisering', () => {
+        const a = { x: 1 };
+        const s1 = stringFunctions.safeStableStringify([a, a]);
+        const s2 = stringFunctions.safeStableStringify([a, null]);
+        expect(s1).not.toEqual(s2);
+      });
+    });
+
+    describe('Når objekter har like nøkler i ulik rekkefølge', () => {
+      it('Så gir de lik serialisering også nøstet i arrays', () => {
+        const s1 = stringFunctions.safeStableStringify([{ b: 1, a: { d: 2, c: 3 } }]);
+        const s2 = stringFunctions.safeStableStringify([{ a: { c: 3, d: 2 }, b: 1 }]);
+        expect(s1).toEqual(s2);
+      });
+    });
+
     describe('Når det sendes primitive verdier', () => {
       it('Så blir de serialisert på samme måte som JSON.stringify', () => {
         expect(stringFunctions.safeStableStringify('abc')).toEqual(JSON.stringify('abc'));
