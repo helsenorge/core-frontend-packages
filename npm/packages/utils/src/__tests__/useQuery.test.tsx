@@ -200,4 +200,41 @@ describe('Gitt at useQuery brukes', () => {
     await waitFor(() => expect(screen.getByTestId('data')).toHaveTextContent('resultat-b'));
     expect(onError).not.toHaveBeenCalled();
   });
+
+  describe('Gitt at callbacks endres mens en forespørsel pågår', () => {
+    describe('Når forespørselen lykkes', () => {
+      it('Så kalles siste onSuccess og ikke den gamle', async () => {
+        const deferred = createDeferred<string>();
+        const queryFn = vi.fn(async () => deferred.promise);
+        const args: [string] = ['a'];
+        const oldOnSuccess = vi.fn();
+        const newOnSuccess = vi.fn();
+        const { rerender } = render(<TestHarness options={{ queryKey: ['latest-success'], queryFn, args, onSuccess: oldOnSuccess }} />);
+
+        rerender(<TestHarness options={{ queryKey: ['latest-success'], queryFn, args, onSuccess: newOnSuccess }} />);
+        deferred.resolve('resultat-a');
+
+        await waitFor(() => expect(newOnSuccess).toHaveBeenCalledWith('resultat-a'));
+        expect(oldOnSuccess).not.toHaveBeenCalled();
+        expect(queryFn).toHaveBeenCalledTimes(1);
+      });
+    });
+
+    describe('Når forespørselen feiler', () => {
+      it('Så kalles siste onError og ikke den gamle', async () => {
+        const deferred = createDeferred<string>();
+        const queryFn = vi.fn(async () => deferred.promise);
+        const args: [string] = ['a'];
+        const oldOnError = vi.fn();
+        const newOnError = vi.fn();
+        const { rerender } = render(<TestHarness options={{ queryKey: ['latest-error'], queryFn, args, onError: oldOnError }} />);
+
+        rerender(<TestHarness options={{ queryKey: ['latest-error'], queryFn, args, onError: newOnError }} />);
+        deferred.reject(new Error('Feilet'));
+
+        await waitFor(() => expect(newOnError).toHaveBeenCalledTimes(1));
+        expect(oldOnError).not.toHaveBeenCalled();
+      });
+    });
+  });
 });
