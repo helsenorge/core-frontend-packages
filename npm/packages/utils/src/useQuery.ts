@@ -115,6 +115,14 @@ export function useQuery<TData, TArgs extends unknown[] = []>(options: UseQueryO
   const requestIdRef = useRef(0);
   const [, forceRender] = useState({});
   const prevDataRef = useRef<TData | undefined>(undefined);
+  // Callbacks lagres i refs slik at siste versjon alltid kalles, selv om de endres mens en forespørsel pågår
+  const onSuccessRef = useRef(onSuccess);
+  const onErrorRef = useRef(onError);
+
+  useEffect(() => {
+    onSuccessRef.current = onSuccess;
+    onErrorRef.current = onError;
+  }, [onSuccess, onError]);
 
   const getEntry = useCallback((): CacheEntry<TData> => {
     let entry = cacheRef.current.get(keyString);
@@ -208,7 +216,7 @@ export function useQuery<TData, TArgs extends unknown[] = []>(options: UseQueryO
             loading: false,
           };
           prevDataRef.current = nextData;
-          onSuccess?.(data);
+          onSuccessRef.current?.(data);
 
           return data;
         })
@@ -222,7 +230,7 @@ export function useQuery<TData, TArgs extends unknown[] = []>(options: UseQueryO
             updatedAt: Date.now(),
             loading: false,
           };
-          onError?.(err);
+          onErrorRef.current?.(err);
         })
         .finally(() => {
           if (entry.promise === p) {
@@ -233,7 +241,7 @@ export function useQuery<TData, TArgs extends unknown[] = []>(options: UseQueryO
 
       entry.promise = p;
     },
-    [getEntry, enabled, keepPreviousData, queryFn, args, onSuccess, onError, isFresh, mergeFn, placeholderData, queryKey, staleTime]
+    [getEntry, enabled, keepPreviousData, queryFn, args, isFresh, mergeFn, placeholderData, queryKey, staleTime]
   );
 
   useEffect(() => {
