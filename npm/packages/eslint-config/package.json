@@ -31,6 +31,11 @@
   "peerDependencies": {
     "@helsenorge/designsystem-react": "^17.0.0-beta"
   },
+  "peerDependenciesMeta": {
+    "@helsenorge/designsystem-react": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@helsenorge/designsystem-react": "^17.0.0-beta.1",
     "typescript": "~6.0.3"
