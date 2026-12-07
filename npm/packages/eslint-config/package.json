@@ -1,6 +1,6 @@
 {
   "name": "@helsenorge/eslint-config",
-  "version": "40.12.1",
+  "version": "40.13.0",
   "main": "index.js",
   "publishConfig": {
     "access": "public"
