@@ -1,6 +1,6 @@
 {
   "name": "@helsenorge/file-upload",
-  "version": "41.0.0-beta.1",
+  "version": "41.0.0",
   "publishConfig": {
     "access": "public"
   },
@@ -40,7 +40,7 @@
     "test": "vitest"
   },
   "peerDependencies": {
-    "@helsenorge/core-utils": "^41.0.0-beta",
+    "@helsenorge/core-utils": "^41",
     "@helsenorge/designsystem-react": "^17.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -50,7 +50,7 @@
   },
   "devDependencies": {
     "@helsenorge/designsystem-react": "^17.0.0",
-    "@helsenorge/library-build": "^41.0.0-beta.1",
+    "@helsenorge/library-build": "^41.0.0",
     "@storybook/react-vite": "^10.6.6",
     "npm-run-all2": "^9.0.4",
     "react-hook-form": "^7.91.0"
