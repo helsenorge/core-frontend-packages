@@ -29,7 +29,7 @@
     "prettier:fix": "npm run prettier -- --write"
   },
   "peerDependencies": {
-    "@helsenorge/designsystem-react": "^17.0.0-beta"
+    "@helsenorge/designsystem-react": "^17.0.0"
   },
   "peerDependenciesMeta": {
     "@helsenorge/designsystem-react": {
@@ -37,7 +37,7 @@
     }
   },
   "devDependencies": {
-    "@helsenorge/designsystem-react": "^17.0.0-beta.1",
+    "@helsenorge/designsystem-react": "^17.0.0",
     "typescript": "~6.0.3"
   },
   "dependencies": {
